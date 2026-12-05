@@ -32,7 +32,7 @@
 *{box-sizing:border-box;margin:0}
 html{scroll-behavior:smooth}
 body{font-family:var(--sans);font-weight:300;color:var(--fg);line-height:1.7;
-  background:linear-gradient(180deg,var(--bg-top) 0,#201b18 22%,var(--bg-mid) 55%,var(--bg-end) 100%) fixed,var(--bg-end);
+  background:linear-gradient(180deg,#151823 0,#12141e 35%,#0b0c13 70%,#07080d 100%);
   background-color:var(--bg-end);overflow-x:hidden}
 ::selection{background:rgba(224,164,88,.35)}
 
@@ -40,7 +40,7 @@ body{font-family:var(--sans);font-weight:300;color:var(--fg);line-height:1.7;
 .hero{position:relative;min-height:100svh;display:flex;align-items:center;justify-content:center;overflow:hidden;
   background:#000 url(hero.webp) center/cover no-repeat}
 .hero .shade{position:absolute;inset:0;background:
-  linear-gradient(180deg,rgba(20,14,8,.35) 0%,rgba(20,14,8,.18) 40%,rgba(21,24,35,.55) 78%,var(--bg-mid) 100%)}
+  linear-gradient(180deg,rgba(20,14,8,.35) 0%,rgba(20,14,8,.18) 40%,rgba(21,24,35,.6) 80%,#151823 100%)}
 .hero .shimmer{position:absolute;left:0;right:0;bottom:0;height:46%;pointer-events:none;mix-blend-mode:screen;opacity:.5;
   background:repeating-linear-gradient(178deg,rgba(244,217,160,.06) 0 2px,transparent 2px 9px);
   animation:shimmerMove 9s linear infinite}
@@ -58,7 +58,7 @@ body{font-family:var(--sans);font-weight:300;color:var(--fg);line-height:1.7;
 h1{font-family:var(--serif);font-weight:500;font-size:clamp(3.2rem,13vw,8.5rem);letter-spacing:.16em;line-height:1.02;
   color:#fff;text-shadow:0 6px 46px rgba(0,0,0,.55);margin-left:.16em}
 .tag{margin:26px auto 0;font-family:var(--serif);font-style:italic;font-size:clamp(1.15rem,3.6vw,1.65rem);
-  color:var(--gold-soft);max-width:34ch;text-shadow:0 2px 18px rgba(0,0,0,.7)}
+  color:var(--gold-soft);max-width:34ch;text-wrap:balance;text-shadow:0 2px 18px rgba(0,0,0,.7)}
 .sound-btn{margin-top:44px;display:inline-flex;align-items:center;gap:12px;cursor:pointer;
   font-family:var(--sans);font-weight:400;font-size:.92rem;letter-spacing:.14em;text-transform:uppercase;
   color:var(--fg);background:rgba(20,16,10,.42);border:1px solid var(--line);border-radius:999px;
@@ -87,6 +87,7 @@ a.state{position:relative;display:block;padding:26px 24px 24px;border-radius:20p
   transition:transform .35s,border-color .35s,box-shadow .35s}
 a.state:before{content:"";position:absolute;inset:0;opacity:.16;background:radial-gradient(120% 90% at 50% 0%,var(--sc) 0%,transparent 70%)}
 a.state:hover{transform:translateY(-5px);border-color:var(--sc);box-shadow:0 18px 44px -18px var(--sc)}
+a.state .ic{position:relative;display:block;width:58px;height:58px;border-radius:16px;margin-bottom:16px;border:1px solid var(--sc);box-shadow:0 8px 24px -10px var(--sc)}
 a.state b{position:relative;display:block;font-family:var(--serif);font-weight:500;font-size:1.5rem;margin-bottom:6px}
 a.state span{position:relative;display:block;color:var(--mut);font-size:.92rem}
 a.state .go{position:relative;display:inline-block;margin-top:14px;font-size:.74rem;letter-spacing:.22em;text-transform:uppercase;color:var(--sc)}
@@ -96,15 +97,15 @@ a.state .go{position:relative;display:inline-block;margin-top:14px;font-size:.74
 .video-wrap{position:relative;border-radius:22px;overflow:hidden;border:1px solid var(--line);
   box-shadow:0 30px 80px -30px rgba(224,164,88,.35);aspect-ratio:16/9;background:#000;cursor:pointer}
 .video-wrap iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
-.video-wrap img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:.88;transition:opacity .4s}
-.video-wrap:hover img{opacity:1}
+.video-wrap img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:1;transition:transform 6s ease}
+.video-wrap:hover img{transform:scale(1.04)}
 .video-wrap .play{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);width:84px;height:84px;
   border-radius:50%;background:rgba(20,16,10,.55);border:1px solid rgba(244,217,160,.5);backdrop-filter:blur(6px);
   display:flex;align-items:center;justify-content:center;transition:transform .35s,background .35s}
 .video-wrap:hover .play{transform:translate(-50%,-50%) scale(1.08);background:rgba(224,164,88,.85)}
 .video-wrap:hover .play svg path{fill:#1d150b}
-.video-wrap .vt{position:absolute;left:0;right:0;bottom:0;padding:44px 22px 16px;font-family:var(--serif);
-  font-size:1.15rem;background:linear-gradient(180deg,transparent,rgba(5,6,10,.8));text-shadow:0 2px 10px rgba(0,0,0,.7)}
+.video-wrap .vt{position:absolute;left:0;right:0;bottom:0;padding:44px 22px 14px;font-family:var(--serif);
+  font-size:.98rem;opacity:.9;background:linear-gradient(180deg,transparent,rgba(5,6,10,.8));text-shadow:0 2px 10px rgba(0,0,0,.7)}
 .vid-cap{margin-top:14px;color:var(--mut);font-size:.9rem}
 .vid-cap a{color:var(--gold);text-decoration:none}
 
@@ -139,8 +140,8 @@ a.tile{position:relative;display:block;aspect-ratio:9/13;border-radius:16px;over
   border:1px solid var(--line);transition:transform .35s,border-color .35s}
 a.tile:hover{transform:translateY(-4px);border-color:var(--gold)}
 a.tile .bg{position:absolute;inset:0}
-a.tile .cap{position:absolute;left:0;right:0;bottom:0;padding:40px 14px 14px;font-family:var(--serif);font-style:italic;
-  font-size:1.02rem;line-height:1.35;background:linear-gradient(180deg,transparent,rgba(5,6,10,.85));text-shadow:0 2px 8px rgba(0,0,0,.6)}
+a.tile .cap{position:absolute;left:0;right:0;bottom:0;padding:56px 14px 16px;font-family:var(--serif);font-style:italic;
+  font-size:1.02rem;line-height:1.35;background:linear-gradient(180deg,transparent,rgba(5,6,10,.9));text-shadow:0 2px 8px rgba(0,0,0,.6)}
 a.tile .ig{position:absolute;top:12px;left:12px;opacity:.9}
 
 /* ---------- cta ---------- */
@@ -167,7 +168,7 @@ footer{max-width:1060px;margin:96px auto 0;padding:28px 24px 56px;border-top:1px
   section{padding:64px 0 0}
   .hero .in{padding:72px 20px 84px}
   .kick{font-size:.66rem;letter-spacing:.34em}
-  .tag{max-width:26ch}
+  .tag{max-width:none;font-size:1.08rem;padding:0 4px}
   .btn.ghost{margin-left:0;margin-top:12px}
   .cta{padding:48px 20px}
 }
@@ -205,19 +206,19 @@ footer{max-width:1060px;margin:96px auto 0;padding:28px 24px 56px;border-top:1px
   <section class="reveal">
     <h2>Choose your state</h2>
     <div class="states">
-      <a class="state sleep" href="/om-chanting-for-sleep/"><b>Sleep</b><span>Om chanting and night frequencies to drift off</span><span class="go">Enter</span></a>
-      <a class="state focus" href="https://www.youtube.com/watch?v=vNznyYcvTgc" target="_blank" rel="noopener"><b>Focus</b><span>Deep ambient journeys for steady work</span><span class="go">Enter</span></a>
-      <a class="state heal" href="/gayatri-mantra-meaning-benefits/"><b>Heal</b><span>Mantra meaning, benefits and practice</span><span class="go">Enter</span></a>
-      <a class="state calm" href="/7-days-of-calm.pdf"><b>Calm</b><span>A free 7 day path back to yourself</span><span class="go">Enter</span></a>
+      <a class="state sleep" href="/om-chanting-for-sleep/"><img class="ic" src="state-sleep.webp" width="58" height="58" alt="" loading="lazy"><b>Sleep</b><span>Om chanting and night frequencies to drift off</span><span class="go">Enter</span></a>
+      <a class="state focus" href="https://www.youtube.com/watch?v=vNznyYcvTgc" target="_blank" rel="noopener"><img class="ic" src="state-focus.webp" width="58" height="58" alt="" loading="lazy"><b>Focus</b><span>Deep ambient journeys for steady work</span><span class="go">Enter</span></a>
+      <a class="state heal" href="/gayatri-mantra-meaning-benefits/"><img class="ic" src="state-heal.webp" width="58" height="58" alt="" loading="lazy"><b>Heal</b><span>Mantra meaning, benefits and practice</span><span class="go">Enter</span></a>
+      <a class="state calm" href="/7-days-of-calm.pdf"><img class="ic" src="state-calm.webp" width="58" height="58" alt="" loading="lazy"><b>Calm</b><span>A free 7 day path back to yourself</span><span class="go">Enter</span></a>
     </div>
   </section>
 
   <section class="reveal">
     <h2>Featured listening</h2>
     <div class="video-wrap" id="featuredVideo" role="button" tabindex="0" aria-label="Play: Om Namah Shivaya, 30 minutes of chanting for meditation">
-      <img src="featured-om-namah-shivaya.webp" width="1280" height="720" alt="Om Namah Shivaya - 30 minutes of chanting for meditation, from Calm Depths on YouTube" loading="lazy">
+      <img src="featured-om-v2.webp" width="1280" height="720" alt="Om Namah Shivaya - 30 minutes of chanting for meditation, from Calm Depths on YouTube" loading="lazy">
       <span class="play" aria-hidden="true"><svg width="26" height="26" viewBox="0 0 24 24"><path d="M8 5.5v13l11-6.5-11-6.5z" fill="#f4d9a0"/></svg></span>
-      <span class="vt">Om Namah Shivaya &middot; 30 min chanting for meditation</span>
+      <span class="vt">Om Namah Shivaya &middot; 30 min</span>
     </div>
     <p class="vid-cap">From <a href="https://youtube.com/@calmdepthsoundfrequency" target="_blank" rel="noopener">Calm Depths on YouTube</a> - long-form sound frequencies and meditation audio.</p>
   </section>
@@ -264,22 +265,22 @@ footer{max-width:1060px;margin:96px auto 0;padding:28px 24px 56px;border-top:1px
     <h2>Daily reflections</h2>
     <div class="strip">
       <a class="tile" href="https://www.instagram.com/unseen_depth_of_life/" target="_blank" rel="noopener">
-        <div class="bg" style="background:linear-gradient(165deg,#3a2c1c,#101420)"></div>
+        <div class="bg" style="background:#0a0c12 url(reflect1.webp) center/cover no-repeat"></div>
         <svg class="ig" width="18" height="18" viewBox="0 0 24 24" fill="none" aria-hidden="true"><rect x="2.5" y="2.5" width="19" height="19" rx="5" stroke="#f4d9a0" stroke-width="1.5"/><circle cx="12" cy="12" r="4.2" stroke="#f4d9a0" stroke-width="1.5"/><circle cx="17.4" cy="6.6" r="1.3" fill="#f4d9a0"/></svg>
         <div class="cap">Breathe in stillness, breathe out the day.</div>
       </a>
       <a class="tile" href="https://www.instagram.com/unseen_depth_of_life/" target="_blank" rel="noopener">
-        <div class="bg" style="background:linear-gradient(165deg,#243447,#0c0e18)"></div>
+        <div class="bg" style="background:#0a0c12 url(reflect2.webp) center/cover no-repeat"></div>
         <svg class="ig" width="18" height="18" viewBox="0 0 24 24" fill="none" aria-hidden="true"><rect x="2.5" y="2.5" width="19" height="19" rx="5" stroke="#f4d9a0" stroke-width="1.5"/><circle cx="12" cy="12" r="4.2" stroke="#f4d9a0" stroke-width="1.5"/><circle cx="17.4" cy="6.6" r="1.3" fill="#f4d9a0"/></svg>
         <div class="cap">The depth you seek is already within you.</div>
       </a>
       <a class="tile" href="https://www.instagram.com/unseen_depth_of_life/" target="_blank" rel="noopener">
-        <div class="bg" style="background:linear-gradient(165deg,#3f2f22,#151823)"></div>
+        <div class="bg" style="background:#0a0c12 url(reflect3.webp) center/cover no-repeat"></div>
         <svg class="ig" width="18" height="18" viewBox="0 0 24 24" fill="none" aria-hidden="true"><rect x="2.5" y="2.5" width="19" height="19" rx="5" stroke="#f4d9a0" stroke-width="1.5"/><circle cx="12" cy="12" r="4.2" stroke="#f4d9a0" stroke-width="1.5"/><circle cx="17.4" cy="6.6" r="1.3" fill="#f4d9a0"/></svg>
         <div class="cap">Sound first. Words later.</div>
       </a>
       <a class="tile" href="https://www.instagram.com/unseen_depth_of_life/" target="_blank" rel="noopener">
-        <div class="bg" style="background:linear-gradient(165deg,#223c33,#0a0c12)"></div>
+        <div class="bg" style="background:#0a0c12 url(reflect4.webp) center/cover no-repeat"></div>
         <svg class="ig" width="18" height="18" viewBox="0 0 24 24" fill="none" aria-hidden="true"><rect x="2.5" y="2.5" width="19" height="19" rx="5" stroke="#f4d9a0" stroke-width="1.5"/><circle cx="12" cy="12" r="4.2" stroke="#f4d9a0" stroke-width="1.5"/><circle cx="17.4" cy="6.6" r="1.3" fill="#f4d9a0"/></svg>
         <div class="cap">One quiet minute changes the hour.</div>
       </a>
