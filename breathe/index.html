@@ -73,6 +73,7 @@ button.begin.playing{background:transparent;color:var(--gold-soft)}
 .sound[aria-pressed="false"]::before{content:"— "}
 .done{margin-top:22px;border:1px solid var(--line);border-radius:14px;background:var(--card);padding:22px 22px 24px;display:none}
 .done.show{display:block}
+.done.show ~ .controls{display:none}
 .done h2{font-family:var(--serif);font-weight:400;font-size:26px;color:var(--gold-soft);margin-bottom:6px}
 .done p{color:var(--mut);font-size:14px;margin-bottom:14px}
 .done a.plan{display:inline-block;color:#191307;background:linear-gradient(180deg,var(--gold-soft),var(--gold));text-decoration:none;padding:11px 22px;border-radius:999px;font-size:13px;letter-spacing:.08em;text-transform:uppercase}
@@ -114,6 +115,13 @@ footer a{color:var(--gold);text-decoration:none;margin:0 9px}
     <div class="count" id="countdown">&nbsp;</div>
     <div class="rounds-line" id="roundsLine">&nbsp;</div>
 
+    <div class="done" id="done">
+      <h2>That is it.</h2>
+      <p id="doneLine">Six rounds. The whole practice is that small.</p>
+      <a class="plan" href="/7-days-of-calm.pdf">The free 7 day plan</a>
+      <a class="again" href="#" id="again">Go again</a>
+    </div>
+
     <div class="controls">
       <div class="row" role="group" aria-label="Count for each side">
         <span class="lab">Count</span>
@@ -131,12 +139,6 @@ footer a{color:var(--gold);text-decoration:none;margin:0 9px}
       <div><button class="sound" id="sound" aria-pressed="true">Soft chime</button></div>
     </div>
 
-    <div class="done" id="done">
-      <h2>That is it.</h2>
-      <p id="doneLine">Six rounds. The whole practice is that small.</p>
-      <a class="plan" href="/7-days-of-calm.pdf">The free 7 day plan</a>
-      <a class="again" href="#" id="again">Go again</a>
-    </div>
   </div>
 
   <div class="how">
