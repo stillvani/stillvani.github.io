@@ -91,7 +91,7 @@ h1 .g{background:linear-gradient(120deg,#f7d9a4,#e0a458 52%,#c9822f);-webkit-bac
   .hero-copy{grid-column:1;grid-row:1}
   .hero-buy{grid-column:1;grid-row:2;margin-top:0}
   .hero-art{grid-column:2;grid-row:1 / span 2}
-  .hero-art img{max-width:380px}
+  .hero-art img{max-width:420px}
   .hero{padding-top:70px}
 }
 
@@ -200,13 +200,13 @@ h2{font-family:var(--serif);font-weight:500;font-size:clamp(30px,4.6vw,50px);lin
 .acc li em{display:block;font-style:normal;font-size:13.5px;color:var(--dim);margin-top:2px}
 
 /* tracker */
-.track{display:grid;gap:26px;margin-top:30px;align-items:center}
+.track{display:grid;gap:26px;margin-top:30px;align-items:start}
 .track .frame{padding:14px;border-radius:24px;background:rgba(255,255,255,.03);border:1px solid rgba(224,164,88,.18);
   box-shadow:0 30px 70px -34px #000;position:relative}
 .track .frame img{border-radius:14px}
 .track .frame:before{content:"";position:absolute;inset:-22%;z-index:-1;border-radius:50%;
   background:radial-gradient(circle at 50% 50%,rgba(224,164,88,.26),rgba(224,164,88,0) 66%);filter:blur(30px)}
-@media(min-width:820px){.track{grid-template-columns:1fr 320px;gap:44px}}
+@media(min-width:820px){.track{grid-template-columns:1fr 370px;gap:56px}.track .txt{padding-top:6px}}
 
 /* closing buy */
 .close{margin-top:clamp(58px,7vw,96px)}
@@ -374,7 +374,7 @@ footer a{color:var(--mut)}
   <p class="eyebrow">For the wall</p>
   <h2>One page to keep score.</h2>
   <div class="track">
-    <div>
+    <div class="txt">
       <p class="lead">Twenty-one rows. A tick for each day, and one word for how it felt.</p>
       <p class="lead">Ten seconds a night, and the honest record of whether the practice happened. Print it, or keep it on your phone.</p>
     </div>
@@ -412,4 +412,4 @@ footer a{color:var(--mut)}
 </div>
 
 </body>
-</html>
+                </html>
