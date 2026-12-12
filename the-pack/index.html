@@ -130,6 +130,16 @@ img{display:block;max-width:100%}
 .sheet a:active{background:rgba(255,255,255,.10);color:var(--fg)}
 @media(hover:hover){.sheet a:hover{background:rgba(255,255,255,.07);color:var(--fg)}}
 .sheet a.on{color:var(--fg);background:rgba(255,255,255,.06)}
+.snd{display:inline-flex;align-items:center;justify-content:center;width:44px;height:44px;
+  border-radius:50%;border:1px solid var(--edge);background:rgba(255,255,255,.05);color:var(--mut);
+  cursor:pointer;transition:color .16s ease,border-color .16s ease,background .16s ease;flex:0 0 auto}
+.snd svg{width:18px;height:18px;stroke-width:1.6;fill:none;stroke:currentColor;stroke-linecap:round;stroke-linejoin:round}
+.snd .wave{display:none}
+.snd.on{color:var(--accent);border-color:var(--accent)}
+.snd.on .wave{display:block}
+.snd.on .slash{display:none}
+.snd:active{background:rgba(255,255,255,.14)}
+@media(hover:hover){.snd:hover{color:var(--fg);border-color:var(--accent)}}
 .scrim{display:none}
 body:has(.navm[open]) .scrim{display:block;position:fixed;inset:0;z-index:25;
   background:rgba(5,7,7,.88);-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px)}
@@ -256,7 +266,7 @@ h1.sm{font-size:clamp(30px,min(9vw,6.4vh),64px)}
 <body class="h-predawn">
 <div class="ring" aria-hidden="true"><i></i><i></i><i></i></div>
 <div class="grain" aria-hidden="true"></div>
-<div class="bar"><a class="brand" href="/">stillvani</a><span class="dots" aria-hidden="true"><i></i><i class="on"></i><i></i><i></i><i></i></span><nav class="nav-inline"><a href="/">Start</a><a href="/the-pack/" class="on">The pack</a><a href="/inside/">Inside</a><a href="/price/">Price</a><a href="/about/">About</a></nav><details class="navm"><summary>Menu</summary><div class="sheet"><a href="/">Start</a><a href="/the-pack/" class="on">The pack</a><a href="/inside/">Inside</a><a href="/price/">Price</a><a href="/about/">About</a><a href="/refund/">Refund</a><a href="/terms/">Terms</a><a href="/privacy/">Privacy</a></div></details></div><div class="scrim" aria-hidden="true"></div>
+<div class="bar"><a class="brand" href="/">stillvani</a><span class="dots" aria-hidden="true"><i></i><i class="on"></i><i></i><i></i><i></i></span><nav class="nav-inline"><a href="/">Start</a><a href="/the-pack/" class="on">The pack</a><a href="/inside/">Inside</a><a href="/price/">Price</a><a href="/about/">About</a></nav><button class="snd" id="snd" type="button" aria-pressed="false" aria-label="Sound off"><svg viewBox="0 0 24 24"><path d="M4 9.5h3L12 5.5v13L7 14.5H4z"/><path class="wave" d="M15.5 9a4 4 0 0 1 0 6M18 6.5a7.5 7.5 0 0 1 0 11"/><path class="slash" d="M16 9.5l5 5M21 9.5l-5 5"/></svg></button><details class="navm"><summary>Menu</summary><div class="sheet"><a href="/">Start</a><a href="/the-pack/" class="on">The pack</a><a href="/inside/">Inside</a><a href="/price/">Price</a><a href="/about/">About</a><a href="/refund/">Refund</a><a href="/terms/">Terms</a><a href="/privacy/">Privacy</a></div></details></div><div class="scrim" aria-hidden="true"></div>
 <main class="stage">
 <div class="inner ">
 <p class="eyebrow">The pack</p>
@@ -271,5 +281,79 @@ h1.sm{font-size:clamp(30px,min(9vw,6.4vh),64px)}
 </div>
 </main>
 <div class="foot"><a class="bk" href="/">&#8592; Back</a><a class="nx" href="/inside/">Inside &#8594;</a></div>
+<script>
+(function(){
+  var KEY='stillvani-sound';
+  var btn=document.getElementById('snd');
+  if(!btn) return;
+  var audio=null, loading=false, started=false;
+  var calm = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var saveData = !!(navigator.connection && navigator.connection.saveData);
+  var autoAllowed = !calm && !saveData;
+  function paint(){
+    var on = audio && !audio.paused;
+    btn.setAttribute('aria-pressed', on ? 'true':'false');
+    btn.setAttribute('aria-label', on ? 'Sound on, tap to mute' : 'Sound off, tap to play');
+    if(on) btn.classList.add('on'); else btn.classList.remove('on');
+  }
+  function load(cb){
+    if(audio) return cb();
+    if(loading) return;
+    loading=true;
+    var s=document.createElement('script');
+    s.src='/assets/loop.js';
+    s.onload=function(){ loading=false;
+      audio=new Audio(window.__CALM_LOOP);
+      audio.loop=true; audio.volume=0.5; audio.preload='auto';
+      var at=parseFloat(sessionStorage.getItem(KEY+'-t')||'0');
+      if(at>0 && at<audio.duration) { try{ audio.currentTime=at; }catch(e){} }
+      audio.addEventListener('timeupdate',function(){
+        try{ sessionStorage.setItem(KEY+'-t', audio.currentTime.toFixed(1)); }catch(e){}
+      });
+      audio.addEventListener('play',paint); audio.addEventListener('pause',paint);
+      cb();
+    };
+    s.onerror=function(){ loading=false; };
+    document.head.appendChild(s);
+  }
+  function start(){
+    if(!autoAllowed) return;
+    load(function(){
+      var p=audio.play();
+      if(p&&p.then){ p.then(function(){ started=true; try{sessionStorage.setItem(KEY,'on');}catch(e){} paint(); })
+                      .catch(function(){ arm(); }); }
+      paint();
+    });
+  }
+  function arm(){
+    var h=function(){ document.removeEventListener('pointerdown',h,true);
+      try{ sessionStorage.setItem(KEY,'on'); }catch(e){}
+      load(function(){ var p=audio.play(); if(p&&p.then) p.catch(function(){}); paint(); });
+    };
+    document.addEventListener('pointerdown',h,true);
+  }
+  function stop(){ if(audio){ audio.pause(); } try{ sessionStorage.setItem(KEY,'off'); }catch(e){} paint(); }
+  btn.addEventListener('click',function(e){
+    e.preventDefault(); e.stopPropagation();
+    if(audio && !audio.paused){ stop(); }
+    else { autoAllowed=true; try{ sessionStorage.setItem(KEY,'on'); }catch(e){} start(); }
+  });
+  var saved='off';
+  try{ saved=sessionStorage.getItem(KEY)||'off'; }catch(e){}
+  if(saved==='on' && autoAllowed){
+    load(function(){ var p=audio.play(); if(p&&p.then) p.catch(function(){ arm(); }); paint(); });
+  }
+  document.addEventListener('click',function(e){
+    var a=e.target.closest && e.target.closest('a[href]');
+    if(!a) return;
+    var href=a.getAttribute('href')||'';
+    if(href.indexOf('mailto:')===0 || href.indexOf('http')===0) return;
+    try{ if(sessionStorage.getItem(KEY)==='off') return; }catch(err){}
+    if(saved!=='on'){ try{ sessionStorage.setItem(KEY,'on'); }catch(err){} }
+    start();
+  },true);
+  paint();
+})();
+</script>
 </body>
 </html>
