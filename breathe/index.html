@@ -49,7 +49,7 @@ main{max-width:620px;margin:0 auto;text-align:center}
 h1{font-family:var(--serif);font-weight:400;font-size:clamp(32px,7vw,48px);line-height:1.1;letter-spacing:.01em;margin:6px 0 8px}
 .dek{color:var(--mut);font-size:14.5px;max-width:30em;margin:0 auto}
 .stage{margin:10px auto 0;max-width:min(360px,40vh);position:relative}
-.stage::before{content:'';position:absolute;inset:-6% -12%;background:radial-gradient(circle at 50% 46%,rgba(224,164,88,.10),transparent 62%);pointer-events:none}
+.stage::before{content:'';position:absolute;inset:-25% -35%;border-radius:50%;background:radial-gradient(circle at 50% 50%,rgba(224,164,88,.09),transparent 60%);pointer-events:none}
 svg.square{width:100%;height:auto;display:block;overflow:visible}
 .sq-frame{fill:none;stroke:var(--line);stroke-width:.8}
 .sq-tick{stroke:rgba(244,217,160,.5);stroke-width:1.2;stroke-linecap:round}
@@ -67,7 +67,7 @@ button[aria-pressed="true"]{border-color:var(--gold);color:var(--gold-soft);back
 button.begin{font-size:14px;letter-spacing:.16em;text-transform:uppercase;padding:13px 38px;border-color:var(--gold);color:#191307;background:linear-gradient(180deg,var(--gold-soft),var(--gold));border-radius:999px;margin-top:2px}
 button.begin:hover{filter:brightness(1.06)}
 button.begin.playing{background:transparent;color:var(--gold-soft)}
-.sound{margin-top:6px;font-size:12px;color:var(--mut);letter-spacing:.06em;background:none;border:none;padding:6px;cursor:pointer}
+.sound{margin-top:10px;font-size:12px;color:var(--mut);letter-spacing:.06em;background:none;border:1px solid var(--line);border-radius:999px;padding:6px 15px;cursor:pointer}
 .sound:hover{color:var(--gold-soft)}
 .sound[aria-pressed="true"]::before{content:"♪ "}
 .sound[aria-pressed="false"]::before{content:"— "}
