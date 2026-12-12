@@ -61,9 +61,12 @@ img{display:block;max-width:100%}
   transform:rotate(45deg) translateY(-2px);transition:transform .18s ease}
 .navm[open] summary:after{transform:rotate(-135deg) translateY(-2px)}
 .navm[open] summary{color:var(--fg)}
-.sheet{position:absolute;right:0;top:calc(100% + 8px);width:min(78vw,260px);padding:8px;
-  border-radius:18px;border:1px solid rgba(224,164,88,.26);background:rgba(16,13,10,.97);
-  backdrop-filter:blur(18px);box-shadow:0 30px 70px -24px #000}
+.sheet{position:absolute;right:0;top:calc(100% + 8px);width:min(78vw,260px);padding:8px;z-index:2;
+  border-radius:18px;border:1px solid rgba(224,164,88,.26);background:#100d0a;
+  box-shadow:0 30px 70px -24px #000}
+.scrim{display:none}
+body:has(.navm[open]) .scrim{display:block;position:fixed;inset:0;z-index:25;
+  background:rgba(6,5,4,.88);-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px)}
 .sheet a{display:flex;align-items:center;min-height:46px;padding:0 14px;border-radius:12px;
   font-size:14.5px;color:var(--mut);transition:background .15s ease,color .15s ease}
 .sheet a:active{background:rgba(224,164,88,.16);color:var(--gold-lt)}
@@ -156,11 +159,12 @@ h1.sm{font-size:clamp(30px,min(9vw,6.4vh),64px)}
 }
 
 /* single preview */
-.shotwrap{flex:1 1 auto;min-height:0;display:flex;align-items:center;justify-content:center;width:100%}
-.shotwrap img{max-height:100%;max-width:100%;width:auto;height:auto;border-radius:14px;
+.shotwrap{flex:1 1 auto;min-height:0;display:flex;align-items:center;justify-content:center;width:100%;height:100%}
+.shotwrap img{max-height:calc(100dvh - 180px);max-width:100%;width:auto;height:auto;object-fit:contain;border-radius:14px;
   border:1px solid rgba(224,164,88,.3);box-shadow:0 34px 80px -28px rgba(0,0,0,.95)}
 .pvcap{font-size:clamp(9px,1.5vh,10.5px);letter-spacing:.22em;text-transform:uppercase;color:var(--dim);
   text-align:center;margin-top:10px;flex:0 0 auto}
+.inner.pvpage{height:100%}
 .pvbody{width:100%;height:100%;display:flex;flex-direction:column;align-items:center;justify-content:center;min-height:0}
 
 /* price */
@@ -191,7 +195,7 @@ h1.sm{font-size:clamp(30px,min(9vw,6.4vh),64px)}
 </style>
 </head>
 <body>
-<div class="bar"><a class="brand" href="/">stillvani</a><span class="dots" aria-hidden="true"><i></i><i></i><i></i><i></i><i class="on"></i></span><nav class="nav-inline"><a href="/">Start</a><a href="/the-pack/">The pack</a><a href="/inside/">Inside</a><a href="/price/">Price</a><a href="/about/" class="on">About</a></nav><details class="navm"><summary>Menu</summary><div class="sheet"><a href="/">Start</a><a href="/the-pack/">The pack</a><a href="/inside/">Inside</a><a href="/price/">Price</a><a href="/about/" class="on">About</a><a href="/refund/">Refund</a><a href="/terms/">Terms</a><a href="/privacy/">Privacy</a></div></details></div>
+<div class="bar"><a class="brand" href="/">stillvani</a><span class="dots" aria-hidden="true"><i></i><i></i><i></i><i></i><i class="on"></i></span><nav class="nav-inline"><a href="/">Start</a><a href="/the-pack/">The pack</a><a href="/inside/">Inside</a><a href="/price/">Price</a><a href="/about/" class="on">About</a></nav><details class="navm"><summary>Menu</summary><div class="sheet"><a href="/">Start</a><a href="/the-pack/">The pack</a><a href="/inside/">Inside</a><a href="/price/">Price</a><a href="/about/" class="on">About</a><a href="/refund/">Refund</a><a href="/terms/">Terms</a><a href="/privacy/">Privacy</a></div></details></div><div class="scrim" aria-hidden="true"></div>
 <main class="stage">
 <div class="inner ">
 <p class="eyebrow">About</p>
