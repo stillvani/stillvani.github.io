@@ -1,0 +1,288 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Breathe: a guided square breath | Stillvani</title>
+<meta name="description" content="A free guided box breath. Pick your count, follow the light around the square, hear a soft chime at each turn. One minute, nothing to download.">
+<link rel="canonical" href="https://stillvani.com/breathe/">
+<link rel="icon" type="image/svg+xml" href="/favicon.svg">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Breathe: a guided square breath">
+<meta property="og:description" content="Pick your count, follow the light around the square. One minute, free, nothing to download.">
+<meta property="og:url" content="https://stillvani.com/breathe/">
+<meta property="og:site_name" content="Stillvani">
+<meta property="og:image" content="https://stillvani.com/og.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#151823">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@300;400;500&family=Inter:wght@300;400;500&display=swap" rel="stylesheet">
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"WebApplication","name":"Breathe","applicationCategory":"HealthApplication","operatingSystem":"Any","url":"https://stillvani.com/breathe/","description":"A free guided square breath: choose a count, follow the light around the square, one minute at a time.","offers":{"@type":"Offer","price":"0","priceCurrency":"INR"},"publisher":{"@type":"Organization","name":"Stillvani"}}
+</script>
+<style>
+:root{
+  --bg:#0d0f16; --fg:#fbf3e3; --mut:#cdbb93; --gold:#e0a458; --gold-soft:#f4d9a0;
+  --line:rgba(244,217,160,.22); --card:rgba(244,217,160,.05);
+  --serif:'Cormorant Garamond',Georgia,serif; --sans:'Inter',system-ui,sans-serif;
+}
+*{box-sizing:border-box;margin:0}
+html,body{min-height:100%}
+body{
+  font-family:var(--sans);font-weight:300;color:var(--fg);line-height:1.7;
+  background:
+    radial-gradient(1100px 620px at 50% -10%,rgba(224,164,88,.16),transparent 62%),
+    radial-gradient(900px 520px at 50% 118%,rgba(91,95,168,.20),transparent 60%),
+    linear-gradient(180deg,#151823 0,#111420 45%,#0a0b11 100%);
+  background-color:#0a0b11;
+  -webkit-font-smoothing:antialiased;
+  padding:0 20px 56px;
+}
+header{max-width:960px;margin:0 auto;padding:26px 0 8px;display:flex;justify-content:space-between;align-items:center}
+header a.logo{color:var(--gold);text-decoration:none;letter-spacing:.34em;font-size:13px;font-weight:500}
+header a.back{color:var(--mut);text-decoration:none;font-size:13px;letter-spacing:.02em}
+header a.back:hover{color:var(--gold-soft)}
+main{max-width:620px;margin:0 auto;text-align:center}
+h1{font-family:var(--serif);font-weight:400;font-size:clamp(34px,8vw,52px);line-height:1.12;letter-spacing:.01em;margin:18px 0 10px}
+.dek{color:var(--mut);font-size:15px;max-width:30em;margin:0 auto 6px}
+.stage{margin:26px auto 0;max-width:420px}
+svg.square{width:100%;height:auto;display:block;overflow:visible}
+.sq-frame{fill:none;stroke:var(--line);stroke-width:.8}
+.sq-tick{stroke:rgba(244,217,160,.5);stroke-width:1.2;stroke-linecap:round}
+.dot-core{fill:#fff6e4}
+.dot-glow{fill:var(--gold);opacity:.55;filter:blur(4px)}
+.phase{font-family:var(--serif);font-size:clamp(26px,6.4vw,34px);line-height:1.2;margin-top:6px;color:var(--fg);min-height:1.3em}
+.count{font-family:var(--sans);font-weight:300;font-size:13px;letter-spacing:.22em;text-transform:uppercase;color:var(--mut);margin-top:2px;min-height:1.6em}
+.rounds-line{font-size:13px;letter-spacing:.14em;text-transform:uppercase;color:var(--gold);opacity:.85;margin-top:14px;min-height:1.6em}
+.controls{margin-top:26px}
+.row{display:flex;justify-content:center;gap:8px;margin-bottom:14px;flex-wrap:wrap}
+.row .lab{font-size:11px;letter-spacing:.2em;text-transform:uppercase;color:var(--mut);align-self:center;margin-right:6px}
+button{font-family:var(--sans);font-size:14px;color:var(--fg);background:transparent;border:1px solid var(--line);border-radius:999px;padding:9px 18px;cursor:pointer;transition:border-color .2s,color .2s,background .2s}
+button:hover{border-color:rgba(244,217,160,.5)}
+button[aria-pressed="true"]{border-color:var(--gold);color:var(--gold-soft);background:rgba(224,164,88,.1)}
+button.begin{font-size:15px;letter-spacing:.16em;text-transform:uppercase;padding:14px 40px;border-color:var(--gold);color:#191307;background:linear-gradient(180deg,var(--gold-soft),var(--gold));border-radius:999px;margin-top:4px}
+button.begin:hover{filter:brightness(1.06)}
+button.begin.playing{background:transparent;color:var(--gold-soft)}
+.sound{margin-top:14px;font-size:12px;color:var(--mut);letter-spacing:.06em;background:none;border:none;padding:6px;cursor:pointer}
+.sound:hover{color:var(--gold-soft)}
+.sound[aria-pressed="true"]::before{content:"♪ "}
+.sound[aria-pressed="false"]::before{content:"— "}
+.done{margin-top:22px;border:1px solid var(--line);border-radius:14px;background:var(--card);padding:22px 22px 24px;display:none}
+.done.show{display:block}
+.done h2{font-family:var(--serif);font-weight:400;font-size:26px;color:var(--gold-soft);margin-bottom:6px}
+.done p{color:var(--mut);font-size:14px;margin-bottom:14px}
+.done a.plan{display:inline-block;color:#191307;background:linear-gradient(180deg,var(--gold-soft),var(--gold));text-decoration:none;padding:11px 22px;border-radius:999px;font-size:13px;letter-spacing:.08em;text-transform:uppercase}
+.done a.again{display:inline-block;margin-left:12px;color:var(--gold);text-decoration:none;font-size:13px;letter-spacing:.08em;text-transform:uppercase}
+.how{max-width:560px;margin:44px auto 0;text-align:left;border-top:1px solid var(--line);padding-top:26px}
+.how h2{font-family:var(--serif);font-weight:400;font-size:22px;color:var(--gold);margin-bottom:8px}
+.how ol{margin:0 0 14px 20px;color:var(--fg);font-size:15px}
+.how li{margin-bottom:7px}
+.how p{color:var(--mut);font-size:14px}
+.how a{color:var(--gold)}
+.safety{margin:26px auto 0;max-width:560px;text-align:left;font-size:13px;color:var(--mut);border-left:2px solid rgba(224,164,88,.5);padding-left:14px}
+footer{max-width:620px;margin:44px auto 0;text-align:center;color:var(--mut);font-size:13px;border-top:1px solid var(--line);padding-top:22px}
+footer a{color:var(--gold);text-decoration:none;margin:0 9px}
+@media (prefers-reduced-motion:reduce){.dot-glow{opacity:.35}}
+</style>
+</head>
+<body>
+<header>
+  <a class="logo" href="https://stillvani.com/">STILLVANI</a>
+  <a class="back" href="/box-breathing/">The guide</a>
+</header>
+
+<main>
+  <h1>Breathe</h1>
+  <p class="dek">A square breath, guided. Sit upright, let the shoulders drop, and follow the light around the square.</p>
+
+  <div class="stage">
+    <svg class="square" viewBox="0 0 100 100" role="img" aria-label="A square that guides the breath: up for the in breath, across for the hold, down for the out breath, across for the last hold.">
+      <rect class="sq-frame" x="10" y="10" width="80" height="80" rx="2"></rect>
+      <line class="sq-tick" x1="7" y1="10" x2="13" y2="10"></line>
+      <line class="sq-tick" x1="90" y1="7" x2="90" y2="13"></line>
+      <line class="sq-tick" x1="87" y1="90" x2="93" y2="90"></line>
+      <line class="sq-tick" x1="10" y1="87" x2="10" y2="93"></line>
+      <circle class="dot-glow" id="glow" cx="10" cy="90" r="3.4"></circle>
+      <circle class="dot-core" id="dot" cx="10" cy="90" r="1.7"></circle>
+    </svg>
+
+    <div class="phase" id="phase" aria-live="polite">Ready</div>
+    <div class="count" id="countdown">&nbsp;</div>
+    <div class="rounds-line" id="roundsLine">&nbsp;</div>
+
+    <div class="controls">
+      <div class="row" role="group" aria-label="Count for each side">
+        <span class="lab">Count</span>
+        <button class="pick" data-count="3" aria-pressed="false">3</button>
+        <button class="pick" data-count="4" aria-pressed="true">4</button>
+        <button class="pick" data-count="5" aria-pressed="false">5</button>
+      </div>
+      <div class="row" role="group" aria-label="Number of rounds">
+        <span class="lab">Rounds</span>
+        <button class="rounds" data-rounds="4" aria-pressed="false">4</button>
+        <button class="rounds" data-rounds="6" aria-pressed="true">6</button>
+        <button class="rounds" data-rounds="10" aria-pressed="false">10</button>
+      </div>
+      <button class="begin" id="begin">Begin</button>
+      <div><button class="sound" id="sound" aria-pressed="true">Soft chime</button></div>
+    </div>
+
+    <div class="done" id="done">
+      <h2>That is it.</h2>
+      <p id="doneLine">Six rounds. The whole practice is that small.</p>
+      <a class="plan" href="/7-days-of-calm.pdf">The free 7 day plan</a>
+      <a class="again" href="#" id="again">Go again</a>
+    </div>
+  </div>
+
+  <div class="how">
+    <h2>How to do it</h2>
+    <ol>
+      <li>Sit upright with your feet flat and your shoulders loose.</li>
+      <li>Breathe out first, gently, so you begin from empty.</li>
+      <li>In for four, hold for four, out for four, hold for four. Then around again.</li>
+    </ol>
+    <p>Breathe in quietly, as if you were sipping air. A big in-breath makes the hold feel like waiting for permission to breathe. If four feels long, drop to three. If the holds are uncomfortable, leave them out and keep a slow even breath.</p>
+    <p>Read the full method: <a href="/box-breathing/">Box Breathing, step by step</a>. For bedtime, <a href="/4-7-8-breathing-for-sleep/">4-7-8</a> is the longer out-breath.</p>
+  </div>
+
+  <p class="safety">Holding the breath is not right for everyone. If you are pregnant, or have a heart or breathing condition, or you feel dizzy or short of breath, stop and speak with a doctor before continuing.</p>
+</main>
+
+<footer>
+  <a href="https://stillvani.com/">Home</a>
+  <a href="https://www.youtube.com/@calmdepths">Calm Depths</a>
+  <a href="https://www.instagram.com/unseen_depth_of_life/">Instagram</a>
+</footer>
+
+<noscript>
+  <p style="max-width:560px;margin:24px auto;color:#cdbb93;font-size:14px">The guided timer needs JavaScript. The written method is below, and it works without it: in for four, hold for four, out for four, hold for four.</p>
+</noscript>
+
+<script>
+(function(){
+  var count=4, rounds=6, playing=false, soundOn=true;
+  var dot=document.getElementById('dot'), glow=document.getElementById('glow');
+  var phaseEl=document.getElementById('phase'), cdEl=document.getElementById('countdown');
+  var roundsEl=document.getElementById('roundsLine'), beginBtn=document.getElementById('begin');
+  var doneEl=document.getElementById('done'), doneLine=document.getElementById('doneLine');
+  var soundBtn=document.getElementById('sound');
+
+  var PHASES=[
+    {label:'Breathe in', tone:528},
+    {label:'Hold',       tone:440},
+    {label:'Breathe out',tone:396},
+    {label:'Hold',       tone:440}
+  ];
+
+  function posFor(t){ // t in 0..1 around the square, starting bottom-left, going up
+    var seg=Math.floor(t*4), f=(t*4)%1;
+    if(seg===0) return {x:10, y:90-80*f};
+    if(seg===1) return {x:10+80*f, y:10};
+    if(seg===2) return {x:90, y:10+80*f};
+    return {x:90-80*f, y:90};
+  }
+  function setPos(p){ dot.setAttribute('cx',p.x); dot.setAttribute('cy',p.y); glow.setAttribute('cx',p.x); glow.setAttribute('cy',p.y); }
+
+  var ac=null;
+  function chime(freq){
+    if(!soundOn) return;
+    try{
+      var Ctx=window.AudioContext||window.webkitAudioContext; if(!Ctx) return;
+      ac=ac||new Ctx();
+      if(ac.state==='suspended') ac.resume();
+      var t=ac.currentTime, o=ac.createOscillator(), g=ac.createGain();
+      o.type='sine'; o.frequency.value=freq;
+      g.gain.setValueAtTime(0.0001,t);
+      g.gain.linearRampToValueAtTime(0.10,t+0.03);
+      g.gain.exponentialRampToValueAtTime(0.0001,t+1.15);
+      o.connect(g); g.connect(ac.destination);
+      o.start(t); o.stop(t+1.25);
+    }catch(e){}
+  }
+
+  var raf=null, cycleStart=0, done=0, lastPhase=-1;
+
+  function frame(now){
+    if(!playing) return;
+    var cycleMs=count*4*1000;
+    var elapsed=now-cycleStart;
+    var t=(elapsed%cycleMs)/cycleMs;
+    var idx=Math.min(3,Math.floor(t*4));
+    var within=(t*4)-idx;
+    setPos(posFor(t));
+    if(idx!==lastPhase){ lastPhase=idx; phaseEl.textContent=PHASES[idx].label; chime(PHASES[idx].tone); }
+    var left=Math.max(1,Math.ceil(count-within*count));
+    cdEl.textContent=String(left);
+    if(elapsed>=cycleMs){
+      done++; cycleStart=now; lastPhase=-1;
+      if(done>=rounds){ finish(); return; }
+    }
+    roundsEl.textContent='Round '+Math.min(done+1,rounds)+' of '+rounds;
+    raf=requestAnimationFrame(frame);
+  }
+
+  function start(){
+    playing=true; done=0; lastPhase=-1;
+    beginBtn.textContent='Stop'; beginBtn.classList.add('playing');
+    doneEl.classList.remove('show');
+    cycleStart=performance.now();
+    roundsEl.textContent='Round 1 of '+rounds;
+    chime(660);
+    raf=requestAnimationFrame(frame);
+  }
+  function stop(){
+    playing=false; if(raf) cancelAnimationFrame(raf);
+    beginBtn.textContent='Begin'; beginBtn.classList.remove('playing');
+    phaseEl.textContent='Ready'; cdEl.textContent='\u00a0'; roundsEl.textContent='\u00a0';
+    setPos(posFor(0)); lastPhase=-1;
+  }
+  function finish(){
+    playing=false; if(raf) cancelAnimationFrame(raf);
+    beginBtn.textContent='Begin'; beginBtn.classList.remove('playing');
+    phaseEl.textContent='Done'; cdEl.textContent='\u00a0';
+    roundsEl.textContent='\u00a0';
+    setPos(posFor(0));
+    var totalSec=count*4*rounds, mins=Math.max(1,Math.round(totalSec/60));
+    doneLine.textContent=rounds+' rounds, about '+mins+(mins===1?' minute':' minutes')+'. The whole practice is that small.';
+    doneEl.classList.add('show');
+    chime(660); setTimeout(function(){chime(528);},260);
+  }
+
+  beginBtn.addEventListener('click',function(){ playing?stop():start(); });
+
+  Array.prototype.forEach.call(document.querySelectorAll('button.pick'),function(b){
+    b.addEventListener('click',function(){
+      count=parseInt(b.dataset.count,10);
+      Array.prototype.forEach.call(document.querySelectorAll('button.pick'),function(x){ x.setAttribute('aria-pressed', x===b?'true':'false'); });
+      if(playing){ cycleStart=performance.now(); lastPhase=-1; }
+    });
+  });
+  Array.prototype.forEach.call(document.querySelectorAll('button.rounds'),function(b){
+    b.addEventListener('click',function(){
+      rounds=parseInt(b.dataset.rounds,10);
+      Array.prototype.forEach.call(document.querySelectorAll('button.rounds'),function(x){ x.setAttribute('aria-pressed', x===b?'true':'false'); });
+      if(playing){ done=0; cycleStart=performance.now(); lastPhase=-1; }
+    });
+  });
+
+  soundBtn.addEventListener('click',function(){
+    soundOn=!soundOn;
+    soundBtn.setAttribute('aria-pressed', soundOn?'true':'false');
+    soundBtn.textContent = soundOn? 'Soft chime' : 'Silent';
+    if(soundOn) chime(528);
+  });
+
+  document.getElementById('again').addEventListener('click',function(e){ e.preventDefault(); start(); });
+
+  setPos(posFor(0));
+  if(window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches){
+    document.getElementById('glow').style.opacity='.3';
+  }
+})();
+</script>
+</body>
+</html>
