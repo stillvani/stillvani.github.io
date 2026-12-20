@@ -129,6 +129,35 @@ main.free .lede{max-width:320px}
 .file:after{content:"\2193";position:absolute;right:18px;top:16px;font-size:17px;line-height:1;color:rgba(247,243,231,.62)}
 .file:active{transform:translateY(1px)}
 main.free .quote{margin-top:18px}
+
+/* free week */
+.week{margin-top:24px}
+.week h2{font-family:'Cormorant',Georgia,serif;font-weight:500;font-size:30px;line-height:1.05;color:#F7F3E7;margin-top:6px}
+.wklede{font-size:14px;line-height:1.5;color:rgba(247,243,231,.82);margin-top:8px;max-width:330px}
+.days{display:flex;gap:7px;margin-top:14px;flex-wrap:wrap}
+.daybtn{flex:0 0 auto;width:38px;height:38px;border-radius:999px;border:1px solid rgba(255,255,255,.28);
+ background:rgba(255,255,255,.12);color:#F7F3E7;font-family:'Inter',sans-serif;font-size:13px;font-weight:500;
+ display:inline-flex;align-items:center;justify-content:center;cursor:pointer;-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px)}
+.daybtn[aria-pressed="true"]{background:linear-gradient(180deg,#C5805E 0%,#B0603C 48%,#9A4A27 100%);border-color:rgba(255,255,255,.35);
+ box-shadow:0 10px 18px -12px rgba(0,0,0,.6),inset 0 1px 0 rgba(255,255,255,.34)}
+.daybtn.done{border-color:#F7C9A3}
+.daycard{margin-top:12px;padding:16px 18px;border-radius:18px;background:rgba(255,255,255,.13);
+ border:1px solid rgba(255,255,255,.26);-webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px);
+ box-shadow:0 18px 30px -20px rgba(0,0,0,.5),inset 0 1px 0 rgba(255,255,255,.26)}
+.dayhead{display:flex;align-items:baseline;gap:10px}
+.dayhead small{font-size:10px;letter-spacing:.2em;text-transform:uppercase;color:rgba(247,243,231,.6)}
+.dayhead b{font-family:'Cormorant',Georgia,serif;font-weight:500;font-size:24px;line-height:1;color:#F7F3E7}
+.dayp{font-size:13.5px;line-height:1.5;color:rgba(247,243,231,.86);margin-top:9px}
+.timer{display:flex;align-items:center;gap:12px;margin-top:14px}
+.tbtn{min-height:44px;padding:0 18px;border-radius:999px;border:1px solid rgba(255,255,255,.3);
+ background:rgba(255,255,255,.16);color:#F7F3E7;font-family:'Inter',sans-serif;font-size:13.5px;font-weight:500;cursor:pointer}
+.tclock{font-family:'Cormorant',Georgia,serif;font-size:26px;line-height:1;color:#F7F3E7;font-variant-numeric:lining-nums}
+.tnote{font-size:12px;color:rgba(247,243,231,.7)}
+.prompt{margin-top:14px;padding-top:12px;border-top:1px solid rgba(255,255,255,.16);font-size:13.5px;line-height:1.5;color:rgba(247,243,231,.86)}
+.prompt em{display:block;font-style:normal;font-size:10px;letter-spacing:.2em;text-transform:uppercase;color:rgba(247,243,231,.6);margin-bottom:5px}
+.tick{margin-top:14px;min-height:44px;padding:0 18px;border-radius:999px;border:1px solid rgba(255,255,255,.3);
+ background:rgba(255,255,255,.1);color:#F7F3E7;font-family:'Inter',sans-serif;font-size:13.5px;font-weight:500;cursor:pointer}
+.tick[aria-pressed="true"]{background:rgba(247,201,163,.22);border-color:#F7C9A3}
 </style>
 </head>
 <body class="scroll">
@@ -144,7 +173,7 @@ main.free .quote{margin-top:18px}
   <section class="panel lead">
     <p class="eyebrow">Free</p>
     <h1 class="sm">Free to keep</h1>
-    <p class="lede">Two files, ten minutes a day, nothing to sign up for. Both are PDFs, so they save to your phone or print.</p>
+    <p class="lede">Two files, ten minutes a day, nothing to sign up for. Both are PDFs, so they save to your phone or print. Or do the week right here.</p>
   </section>
   <div class="files">
     <a class="file" href="/7-days-of-calm.pdf">
@@ -158,6 +187,24 @@ main.free .quote{margin-top:18px}
       <em>PDF &middot; thirty days</em>
     </a>
   </div>
+
+  <section class="week" id="week">
+    <p class="eyebrow">The free week</p>
+    <h2>Seven days, one at a time</h2>
+    <p class="wklede">The same week as the PDF, here on the page. Pick a day, do the practice, tick it. It remembers where you are on this phone.</p>
+    <div class="days" id="days"></div>
+    <div class="daycard">
+      <div class="dayhead"><small id="dayNum">Day 1</small><b id="dayName">Arrive</b></div>
+      <p class="dayp" id="dayPractice"></p>
+      <div class="timer">
+        <button class="tbtn" id="tbtn" type="button">Start</button>
+        <span class="tclock" id="tclock">05:00</span>
+        <span class="tnote" id="tnote"></span>
+      </div>
+      <p class="prompt"><em>Journal prompt</em><span id="dayPrompt"></span></p>
+      <button class="tick" id="tick" type="button" aria-pressed="false">Mark day done</button>
+    </div>
+  </section>
   <section class="quote"><p>Want the whole three weeks?</p><a class="pill" href="https://rzp.io/rzp/UmKS3jc">&#8377;199</a></section>
   <p class="fine" style="border:0;padding:16px 0 0">Keep them. Share them with anyone who needs a quiet ten minutes.</p>
   <div class="spacer"></div>
@@ -178,5 +225,80 @@ main.free .quote{margin-top:18px}
   </nav>
   <p class="sheetfoot">pushkar@stillvani.com</p>
 </div>
+
+<script>
+(function(){
+  var DAYS = [["Arrive", "Sit comfortably. Breathe in through the nose for 5 counts, out for 5. No pause, no force. Five minutes.", "What is one thing I am carrying today that I can set down for ten minutes?", 5], ["Slow the exhale", "In for 4 counts, out for 6. Let the shoulders drop on every exhale. Six minutes.", "Where in my body do I feel the most tension right now? What does it want to tell me?", 6], ["Steady the mind", "Box breathing. In for 4, hold for 4, out for 4, hold for 4. Eight rounds. If the holds feel tight, shorten them.", "What is one thing I can stop rushing today?", 3], ["Feel the sound", "Breathe in through the nose. On the exhale, hum softly and feel it in your chest and face. Ten rounds, then one minute of silence.", "What sounds around me did I ignore today? What did the silence feel like?", 4], ["Let go", "Breathe in through the nose, then let the breath fall out through the mouth with a soft sigh. Ten times, slowly. Then three minutes of natural breathing.", "What am I holding onto that is no longer helping me?", 5], ["Return to the centre", "One hand on the belly, one on the chest. Breathe so the belly hand rises. Easy pace, six minutes.", "When did I feel most like myself this week?", 6], ["Carry it forward", "Choose the breath you liked best this week. Ten minutes with it, then one minute sitting without doing anything.", "Which practice will I keep daily? When and where will I do it?", 10]];
+  var KEY = 'stillvani-free-week';
+  var cur = 0, done = [], timer = null, left = 0, running = false;
+  try { var s = JSON.parse(localStorage.getItem(KEY) || '{}'); if (typeof s.cur === 'number') cur = s.cur; if (Array.isArray(s.done)) done = s.done; } catch(e) {}
+  if (cur < 0 || cur > 6) cur = 0;
+  function save(){ try { localStorage.setItem(KEY, JSON.stringify({cur: cur, done: done})); } catch(e) {} }
+  function pad(n){ return (n < 10 ? '0' : '') + n; }
+  function fmt(sec){ return pad(Math.floor(sec / 60)) + ':' + pad(sec % 60); }
+  var daysEl = document.getElementById('days');
+  var numEl = document.getElementById('dayNum');
+  var nameEl = document.getElementById('dayName');
+  var pracEl = document.getElementById('dayPractice');
+  var promEl = document.getElementById('dayPrompt');
+  var clockEl = document.getElementById('tclock');
+  var btnEl = document.getElementById('tbtn');
+  var noteEl = document.getElementById('tnote');
+  var tickEl = document.getElementById('tick');
+  function stopTimer(msg){
+    if (timer) { clearInterval(timer); timer = null; }
+    running = false;
+    btnEl.textContent = 'Start';
+    if (msg) noteEl.textContent = msg;
+  }
+  function setLeft(sec){ left = sec; clockEl.textContent = fmt(sec); }
+  function drawDays(){
+    daysEl.innerHTML = '';
+    for (var i = 0; i < DAYS.length; i++) {
+      var b = document.createElement('button');
+      b.type = 'button';
+      b.className = 'daybtn' + (done.indexOf(i) >= 0 ? ' done' : '');
+      b.textContent = String(i + 1);
+      b.setAttribute('aria-pressed', i === cur ? 'true' : 'false');
+      b.setAttribute('aria-label', 'Day ' + (i + 1) + ', ' + DAYS[i][0] + (done.indexOf(i) >= 0 ? ', done' : ''));
+      b.addEventListener('click', (function(k){ return function(){ select(k); }; })(i));
+      daysEl.appendChild(b);
+    }
+  }
+  function select(i){
+    stopTimer('');
+    noteEl.textContent = '';
+    cur = i;
+    var d = DAYS[i];
+    numEl.textContent = 'Day ' + (i + 1);
+    nameEl.textContent = d[0];
+    pracEl.textContent = d[1];
+    promEl.textContent = d[2];
+    setLeft(d[3] * 60);
+    tickEl.setAttribute('aria-pressed', done.indexOf(i) >= 0 ? 'true' : 'false');
+    tickEl.textContent = done.indexOf(i) >= 0 ? 'Done, well done' : 'Mark day done';
+    drawDays();
+    save();
+  }
+  btnEl.addEventListener('click', function(){
+    if (running) { stopTimer('Paused'); return; }
+    if (left <= 0) setLeft(DAYS[cur][3] * 60);
+    running = true;
+    btnEl.textContent = 'Pause';
+    noteEl.textContent = '';
+    timer = setInterval(function(){
+      left--;
+      clockEl.textContent = fmt(Math.max(left, 0));
+      if (left <= 0) { stopTimer('That is it.'); }
+    }, 1000);
+  });
+  tickEl.addEventListener('click', function(){
+    var at = done.indexOf(cur);
+    if (at >= 0) { done.splice(at, 1); } else { done.push(cur); }
+    select(cur);
+  });
+  select(cur);
+})();
+</script>
 </body>
 </html>
