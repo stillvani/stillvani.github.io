@@ -160,6 +160,7 @@ main.free .quote{margin-top:18px}
  background:rgba(255,255,255,.1);color:#F7F3E7;font-family:'Inter',sans-serif;font-size:13.5px;font-weight:500;cursor:pointer}
 .tick[aria-pressed="true"]{background:rgba(247,201,163,.22);border-color:#F7C9A3}
 </style>
+<script defer src="https://cloud.umami.is/script.js" data-website-id="82ae6023-ddd2-45d2-8783-9f3c8d535623"></script>
 </head>
 <body class="scroll">
 <div class="photo" aria-hidden="true">
@@ -174,20 +175,30 @@ main.free .quote{margin-top:18px}
   <section class="panel lead">
     <p class="eyebrow">Free</p>
     <h1 class="sm">Free to keep</h1>
-    <p class="lede">Two files, ten minutes a day, nothing to sign up for. Both are PDFs, so they save to your phone or print. Or do the week right here.</p>
+    <p class="lede">Two files, ten minutes a day. Both are PDFs, so they save to your phone or print. Or do the week right here.</p>
   </section>
-  <div class="files">
-    <a class="file" href="/7-days-of-calm.pdf">
-      <b>7 Days of Calm</b>
-      <span>Seven days, one breathing practice and one journal prompt each. Ten minutes a day, no experience needed.</span>
-      <em>PDF &middot; seven practices</em>
-    </a>
-    <a class="file" href="/30-day-calm-reset-journal.pdf">
-      <b>30 Day Calm Reset Journal</b>
-      <span>Thirty days of ten minutes. A breath, one question, one small act, and a place to rate how you feel.</span>
-      <em>PDF &middot; thirty days</em>
-    </a>
-  </div>
+  <section class="grab" id="grab">
+    <p class="eyebrow">The two files</p>
+    <h2 class="sm">One email, then both files</h2>
+    <p class="lede">Put your address in and both PDFs open right here. I write now and then with something worth reading, nothing else.</p>
+    <form id="grabform" novalidate>
+      <input id="grabe" type="email" name="email" inputmode="email" autocomplete="email" placeholder="you@email.com" aria-label="Your email address" required>
+      <button type="submit" id="grabbtn">Get the two files</button>
+    </form>
+    <p class="fine" id="grabnote">No spam. Ask me to delete it and it goes.</p>
+    <div class="files" id="files" hidden>
+      <a class="file" href="/7-days-of-calm.pdf" data-umami-event="free-download">
+        <b>7 Days of Calm</b>
+        <span>Seven days, one breathing practice and one journal prompt each. Ten minutes a day, no experience needed.</span>
+        <em>PDF &middot; seven practices</em>
+      </a>
+      <a class="file" href="/30-day-calm-reset-journal.pdf" data-umami-event="free-download">
+        <b>30 Day Calm Reset Journal</b>
+        <span>Thirty days of ten minutes. A breath, one question, one small act, and a place to rate how you feel.</span>
+        <em>PDF &middot; thirty days</em>
+      </a>
+    </div>
+  </section>
 
   <section class="week audio-practice" aria-labelledby="day-one-audio-title">
     <h2 id="day-one-audio-title">Day 1 audio practice. Free.</h2>
@@ -213,7 +224,7 @@ main.free .quote{margin-top:18px}
       <button class="tick" id="tick" type="button" aria-pressed="false">Mark day done</button>
     </div>
   </section>
-  <section class="quote"><p>Want the whole three weeks?</p><a class="pill" href="https://rzp.io/rzp/UmKS3jc">&#8377;199</a></section>
+  <section class="quote"><p>Want the whole three weeks?</p><a class="pill" href="https://rzp.io/rzp/UmKS3jc" data-umami-event="buy-click">&#8377;199</a></section>
   <p class="fine" style="border:0;padding:16px 0 0">Keep them. Share them with anyone who needs a quiet ten minutes.</p>
   <div class="spacer"></div>
   <p class="fine">Made by Pushkar Sharma. pushkar@stillvani.com</p>
@@ -306,6 +317,54 @@ main.free .quote{margin-top:18px}
     select(cur);
   });
   select(cur);
+})();
+</script>
+<style>
+.grab{margin-top:26px}
+.grab h2{margin-top:10px}
+.grab form{display:flex;flex-direction:column;gap:10px;margin-top:16px;max-width:360px}
+.grab input{width:100%;height:50px;padding:0 18px;border-radius:999px;border:1px solid rgba(255,255,255,.34);
+ background:rgba(255,255,255,.14);color:#F7F3E7;font-family:inherit;font-size:16px;
+ -webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px);outline:none}
+.grab input::placeholder{color:rgba(247,243,231,.55)}
+.grab input:focus{border-color:rgba(255,255,255,.62)}
+.grab button{height:50px;border:0;border-radius:999px;background:#F7F3E7;color:#2D4430;
+ font-family:inherit;font-size:15px;font-weight:500;letter-spacing:.02em;cursor:pointer;
+ box-shadow:0 16px 26px -18px rgba(0,0,0,.6)}
+.grab button:active{transform:translateY(1px)}
+.grab .fine{font-size:11.5px;line-height:1.45;color:rgba(247,243,231,.62);margin-top:10px;max-width:320px}
+.grab .fine.ok{color:#F7F3E7}
+.grab .files[hidden]{display:none}
+</style>
+<script>
+(function(){
+  var ENDPOINT='https://script.google.com/macros/s/AKfycbwqJX9O7E-FfcFIsIEzOYmzZ7nbAYfQve97eTLVXSFuzYmowRUgenLDmTMLE_bvU7bfpg/exec';
+  var form=document.getElementById('grabform'), input=document.getElementById('grabe'),
+      files=document.getElementById('files'), note=document.getElementById('grabnote'),
+      btn=document.getElementById('grabbtn');
+  if(!form) return;
+  function send(email){
+    var body={event:'signup',email:email,page:'/free/',source:document.referrer||'direct',detail:'7 Days of Calm + 30 Day Journal'};
+    try{
+      fetch(ENDPOINT,{method:'POST',mode:'no-cors',headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify(body)});
+    }catch(e){}
+    try{ localStorage.setItem('stillvani_email',email); }catch(e){}
+  }
+  form.addEventListener('submit',function(ev){
+    ev.preventDefault();
+    var email=(input.value||'').trim();
+    if(!/^[^@\s]+@[^@\s]+\.[^@\s]{2,}$/.test(email)){
+      note.textContent='That address looks incomplete. Check it and try again.';
+      note.classList.remove('ok'); input.focus(); return;
+    }
+    btn.disabled=true; btn.textContent='Opening them...';
+    send(email);
+    files.hidden=false;
+    form.style.display='none';
+    note.textContent='Yours. Both files are below, and they stay free.';
+    note.classList.add('ok');
+    if(files.scrollIntoView) files.scrollIntoView({behavior:'smooth',block:'center'});
+  });
 })();
 </script>
 </body>
