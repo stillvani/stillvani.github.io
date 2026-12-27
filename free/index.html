@@ -410,7 +410,7 @@ main.free .quote{margin-top:18px}
       var b1=document.createElement('b'); b1.textContent=D[i][0];
       head.appendChild(s1); head.appendChild(b1);
       var a=document.createElement('audio');
-      a.controls=true; a.preload='none'; a.setAttribute('controlslist','nodownload');
+      a.controls=true; a.preload='metadata'; a.setAttribute('controlslist','nodownload');
       a.src=src(i,voice); a.setAttribute('aria-label',label(i));
       var tk=document.createElement('button');
       tk.type='button'; tk.className='daytick';
