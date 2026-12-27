@@ -3,8 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<title>Free | 7 Days of Calm and the 30 Day Journal | Stillvani</title>
-<meta name="description" content="Two free PDFs from Stillvani: a seven day breathing and journal practice, and a thirty day calm reset journal. No signup, no email.">
+<title>Free 7 day calm audio practice | Stillvani</title>
+<meta name="description" content="Seven three-minute calm audio practices, free. Hindi or English, male or female voice. Day 1 needs no email. The workbook PDFs come as a bonus.">
 <meta name="theme-color" content="#2D4430">
 <link rel="canonical" href="https://stillvani.com/free/">
 <style>
@@ -174,19 +174,35 @@ main.free .quote{margin-top:18px}
 <main class="free">
   <section class="panel lead">
     <p class="eyebrow">Free</p>
-    <h1 class="sm">Free to keep</h1>
-    <p class="lede">Two files, ten minutes a day. Both are PDFs, so they save to your phone or print. Or do the week right here.</p>
+    <h1 class="sm">Free 7 day calm audio practice</h1>
+    <p class="lede">Teen minute roz. Headphone lagao. Hindi ya English chuno. Male ya female voice chuno.</p>
   </section>
+
+  <section class="week audio-practice" id="audio" aria-labelledby="day1title">
+    <p class="eyebrow">Day 1 &middot; free</p>
+    <h2 id="day1title">Pick a voice. Day 1 opens now.</h2>
+    <div class="voices" id="voices" role="group" aria-label="Choose a voice">
+      <button class="voice" type="button" data-v="hi-f" aria-pressed="true">Hindi female</button>
+      <button class="voice" type="button" data-v="hi-m" aria-pressed="false">Hindi male</button>
+      <button class="voice" type="button" data-v="en-f" aria-pressed="false">English female</button>
+      <button class="voice" type="button" data-v="en-m" aria-pressed="false">English male</button>
+    </div>
+    <audio id="day1" controls preload="metadata" controlslist="nodownload" src="/audio/day-1-arrive.mp3" aria-label="Day 1 audio practice, Hindi female"></audio>
+    <p class="wklede" id="day1meta">Day 1, Arrive. Three minutes. Hindi female.</p>
+  </section>
+
   <section class="grab" id="grab">
-    <p class="eyebrow">The two files</p>
-    <h2 class="sm">One email, then both files</h2>
-    <p class="lede">Put your address in and both PDFs open right here. I write now and then with something worth reading, nothing else.</p>
+    <p class="eyebrow">The free week</p>
+    <h2 class="sm">Days 2 to 7, one email</h2>
+    <p class="lede">Day 1 is yours above, no email needed. Put your address in and the other six days open here, in the voice you picked.</p>
     <form id="grabform" novalidate>
       <input id="grabe" type="email" name="email" inputmode="email" autocomplete="email" placeholder="you@email.com" aria-label="Your email address" required>
-      <button type="submit" id="grabbtn">Get the two files</button>
+      <button type="submit" id="grabbtn">Open days 2 to 7</button>
     </form>
-    <p class="fine" id="grabnote">No spam. Ask me to delete it and it goes.</p>
+    <p class="fine" id="grabnote">One email, nothing else. Ask me to delete it and it goes.</p>
+    <div class="daylist" id="daylist" hidden></div>
     <div class="files" id="files" hidden>
+      <p class="fine" style="margin-top:18px">The workbook, as a bonus:</p>
       <a class="file" href="/7-days-of-calm.pdf" data-umami-event="free-download">
         <b>7 Days of Calm</b>
         <span>Seven days, one breathing practice and one journal prompt each. Ten minutes a day, no experience needed.</span>
@@ -200,17 +216,23 @@ main.free .quote{margin-top:18px}
     </div>
   </section>
 
-  <section class="week audio-practice" aria-labelledby="day-one-audio-title">
-    <h2 id="day-one-audio-title">Day 1 audio practice. Free.</h2>
-    <p class="wklede">Teen minute. Headphone lagao. Aankhein band karo. Saans dheere karo.</p>
-    <audio controls preload="metadata" src="/audio/day-1-arrive.mp3" aria-label="Day 1 audio practice"></audio>
-    <p class="wklede">21 day audio practice jald aa raha hai.</p>
-  </section>
+  <div class="grab" id="waitlist">
+    <p class="eyebrow">Coming next</p>
+    <h2 class="sm">21 day audio practice</h2>
+    <p class="lede">Twenty-one days, three minutes a day, the same four voices. Join the waitlist and you hear the day it opens.</p>
+    <form id="waitform" novalidate>
+      <input id="waite" type="email" name="email" inputmode="email" autocomplete="email" placeholder="you@email.com" aria-label="Your email address" required>
+      <button type="submit" id="waitbtn">Join 21 day waitlist</button>
+    </form>
+    <p class="fine" id="waitnote">No payment now. One message when it opens.</p>
+  </div>
+
+  <p class="fine" style="margin-top:24px">The 21 Days of Calm workbook PDF is &#8377;199 on its own if you want it before the audio opens: <a href="https://rzp.io/rzp/UmKS3jc" data-umami-event="buy-click" style="text-decoration:underline">get the workbook</a>.</p>
 
   <section class="week" id="week">
-    <p class="eyebrow">The free week</p>
-    <h2>Seven days, one at a time</h2>
-    <p class="wklede">The same week as the PDF, here on the page. Pick a day, do the practice, tick it. It remembers where you are on this phone.</p>
+    <p class="eyebrow">Prefer to read</p>
+    <h2>Seven days as text</h2>
+    <p class="wklede">The same week, written out. Pick a day, do the practice, tick it. It remembers where you are on this phone.</p>
     <div class="days" id="days"></div>
     <div class="daycard">
       <div class="dayhead"><small id="dayNum">Day 1</small><b id="dayName">Arrive</b></div>
@@ -224,7 +246,7 @@ main.free .quote{margin-top:18px}
       <button class="tick" id="tick" type="button" aria-pressed="false">Mark day done</button>
     </div>
   </section>
-  <section class="quote"><p>Want the whole three weeks?</p><a class="pill" href="https://rzp.io/rzp/UmKS3jc" data-umami-event="buy-click">&#8377;199</a></section>
+
   <p class="fine" style="border:0;padding:16px 0 0">Keep them. Share them with anyone who needs a quiet ten minutes.</p>
   <div class="spacer"></div>
   <p class="fine">Made by Pushkar Sharma. pushkar@stillvani.com</p>
@@ -235,7 +257,7 @@ main.free .quote{margin-top:18px}
     <a href="/the-pack/">The pack <small>21 days</small></a>
     <a href="/inside/">Inside <small>five pages</small></a>
     <a href="/price/">The price <small>&#8377;199</small></a>
-    <a href="/free/">Free <small>two files</small></a>
+    <a href="/free/">Free <small>7 day audio</small></a>
     <a href="/breathe/">Breathe <small>free timer</small></a>
     <a href="/about/">About</a>
     <a href="/refund/">Refund</a>
@@ -335,36 +357,153 @@ main.free .quote{margin-top:18px}
 .grab .fine{font-size:11.5px;line-height:1.45;color:rgba(247,243,231,.62);margin-top:10px;max-width:320px}
 .grab .fine.ok{color:#F7F3E7}
 .grab .files[hidden]{display:none}
+.voices{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}
+.voice{min-height:44px;padding:0 16px;border-radius:999px;border:1px solid rgba(255,255,255,.28);
+ background:rgba(255,255,255,.12);color:#F7F3E7;font-family:'Inter',sans-serif;font-size:13.5px;font-weight:500;cursor:pointer;
+ -webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px)}
+.voice[aria-pressed="true"]{background:linear-gradient(180deg,#C5805E 0%,#B0603C 48%,#9A4A27 100%);border-color:rgba(255,255,255,.35);
+ box-shadow:0 10px 18px -12px rgba(0,0,0,.6),inset 0 1px 0 rgba(255,255,255,.34)}
+.daylist[hidden]{display:none}
+.daylist{margin-top:18px}
+.dayrow{margin-top:10px;padding:14px 16px;border-radius:18px;background:rgba(255,255,255,.11);
+ border:1px solid rgba(255,255,255,.22);-webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px)}
+.dayrow .dayhead b{font-size:21px}
+.dayrow audio{display:block;width:100%;margin-top:10px}
+.grab button:disabled{opacity:.6}
 </style>
 <script>
 (function(){
+  var TOK='2q3b95vw5s';
+  var D=[['Arrive','day-1-arrive'],['Phone down','day-2-phone-down'],['Breath before reply','day-3-breath-before-reply'],['Anger pause','day-4-anger-pause'],['Night, mind slow down','day-5-night-mind-slow-down'],['Sunday dread','day-6-sunday-dread'],['One small step','day-7-one-small-step']];
+  var SUF={'hi-f':'','hi-m':'-hi-male','en-f':'-en-female','en-m':'-en-male'};
+  var LBL={'hi-f':'Hindi female','hi-m':'Hindi male','en-f':'English female','en-m':'English male'};
+  var KEY='stillvani-voice', voice='hi-f';
+  try{ var v=localStorage.getItem(KEY); if(v&&SUF.hasOwnProperty(v)) voice=v; }catch(e){}
+  function src(day,v){
+    var f=D[day][1]+SUF[v]+'.mp3';
+    return day===0 ? '/audio/'+f : '/audio/'+TOK+'/'+f;
+  }
+  var day1=document.getElementById('day1'), meta=document.getElementById('day1meta'),
+      list=document.getElementById('daylist'), voices=document.getElementById('voices');
+  function label(i){ return 'Day '+(i+1)+', '+D[i][0]+', '+LBL[voice]; }
+  function buildList(){
+    if(!list) return;
+    list.innerHTML='';
+    for(var i=1;i<7;i++){
+      var row=document.createElement('div'); row.className='dayrow';
+      var head=document.createElement('div'); head.className='dayhead';
+      var s1=document.createElement('small'); s1.textContent='Day '+(i+1);
+      var b1=document.createElement('b'); b1.textContent=D[i][0];
+      head.appendChild(s1); head.appendChild(b1);
+      var a=document.createElement('audio');
+      a.controls=true; a.preload='none'; a.setAttribute('controlslist','nodownload');
+      a.src=src(i,voice); a.setAttribute('aria-label',label(i));
+      row.appendChild(head); row.appendChild(a); list.appendChild(row);
+    }
+  }
+  function apply(){
+    if(day1){ var was=day1.getAttribute('src'); if(was!==src(0,voice)){ try{day1.pause();}catch(e){} day1.setAttribute('src',src(0,voice)); day1.setAttribute('aria-label',label(0)); } }
+    if(meta) meta.textContent='Day 1, '+D[0][0]+'. Three minutes. '+LBL[voice]+'.';
+    if(voices){
+      var bs=voices.querySelectorAll('.voice');
+      for(var i=0;i<bs.length;i++) bs[i].setAttribute('aria-pressed', bs[i].getAttribute('data-v')===voice?'true':'false');
+    }
+    buildList();
+  }
+  if(voices){
+    voices.addEventListener('click',function(e){
+      var t=e.target.closest('.voice'); if(!t) return;
+      var v=t.getAttribute('data-v'); if(!v||!SUF.hasOwnProperty(v)) return;
+      voice=v; try{ localStorage.setItem(KEY,voice); }catch(err){}
+      apply();
+      try{ if(window.umami) umami.track('voice-choice',{voice:LBL[voice]}); }catch(err){}
+    });
+  }
+  document.addEventListener('play',function(e){
+    var t=e.target;
+    if(t&&t.tagName==='AUDIO'){
+      try{ if(window.umami) umami.track('audio-play',{file:(t.getAttribute('src')||'').split('/').pop()}); }catch(err){}
+    }
+  },true);
+  apply();
+  window.__stillvaniVoice=function(){ return voice; };
+})();
+</script>
+<script>
+(function(){
   var ENDPOINT='https://script.google.com/macros/s/AKfycbwqJX9O7E-FfcFIsIEzOYmzZ7nbAYfQve97eTLVXSFuzYmowRUgenLDmTMLE_bvU7bfpg/exec';
-  var form=document.getElementById('grabform'), input=document.getElementById('grabe'),
-      files=document.getElementById('files'), note=document.getElementById('grabnote'),
-      btn=document.getElementById('grabbtn');
-  if(!form) return;
-  function send(email){
-    var body={event:'signup',email:email,page:'/free/',source:document.referrer||'direct',detail:'7 Days of Calm + 30 Day Journal'};
+  function track(name,data){ try{ if(window.umami) umami.track(name,data||{}); }catch(e){} }
+  function post(body){
+    body.page='/free/'; body.source=document.referrer||'direct';
     try{
       fetch(ENDPOINT,{method:'POST',mode:'no-cors',headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify(body)});
     }catch(e){}
-    try{ localStorage.setItem('stillvani_email',email); }catch(e){}
   }
-  form.addEventListener('submit',function(ev){
-    ev.preventDefault();
-    var email=(input.value||'').trim();
-    if(!/^[^@\s]+@[^@\s]+\.[^@\s]{2,}$/.test(email)){
-      note.textContent='That address looks incomplete. Check it and try again.';
-      note.classList.remove('ok'); input.focus(); return;
+  function valid(email){ return /^[^@\s]+@[^@\s]+\.[^@\s]{2,}$/.test(email); }
+  function saved(){ try{ return localStorage.getItem('stillvani_email')||''; }catch(e){ return ''; } }
+  function remember(email){ try{ localStorage.setItem('stillvani_email',email); }catch(e){} }
+  function joined(){ try{ return localStorage.getItem('stillvani_waitlist')==='1'; }catch(e){ return false; } }
+  function markJoined(){ try{ localStorage.setItem('stillvani_waitlist','1'); }catch(e){} }
+
+  var form=document.getElementById('grabform'), input=document.getElementById('grabe'),
+      files=document.getElementById('files'), note=document.getElementById('grabnote'),
+      btn=document.getElementById('grabbtn'), daylist=document.getElementById('daylist');
+
+  function openWeek(email,announce){
+    if(daylist) daylist.hidden=false;
+    if(files) files.hidden=false;
+    if(form){ form.style.display='none'; }
+    if(note){
+      note.textContent = announce ? 'Yours. Days 2 to 7 are below, in the voice you picked, and the workbook files are under them.'
+                                  : 'Days 2 to 7 are open for you, and the workbook files are under them.';
+      note.classList.add('ok');
     }
-    btn.disabled=true; btn.textContent='Opening them...';
-    send(email);
-    files.hidden=false;
-    form.style.display='none';
-    note.textContent='Yours. Both files are below, and they stay free.';
-    note.classList.add('ok');
-    if(files.scrollIntoView) files.scrollIntoView({behavior:'smooth',block:'center'});
-  });
+    var wait=document.getElementById('waite');
+    if(wait&&email){ wait.value=email; }
+  }
+
+  if(form){
+    form.addEventListener('submit',function(ev){
+      ev.preventDefault();
+      var email=(input.value||'').trim().toLowerCase();
+      if(!valid(email)){
+        note.textContent='That address looks incomplete. Check it and try again.';
+        note.classList.remove('ok'); input.focus(); return;
+      }
+      btn.disabled=true; btn.textContent='Opening them...';
+      post({event:'signup',email:email,detail:'7 day audio, days 2 to 7 + workbooks'});
+      remember(email);
+      track('free-week-open');
+      openWeek(email,true);
+      var first=daylist&&daylist.querySelector('audio');
+      if(first&&first.scrollIntoView) first.scrollIntoView({behavior:'smooth',block:'center'});
+    });
+  }
+  if(saved()) openWeek(saved(),false);
+
+  var wform=document.getElementById('waitform'), wmail=document.getElementById('waite'),
+      wbtn=document.getElementById('waitbtn'), wnote=document.getElementById('waitnote');
+  function sendWait(email,announce){
+    post({event:'waitlist',email:email,detail:'21 day audio practice waitlist'});
+    remember(email); markJoined();
+    track('waitlist-join');
+    if(wform) wform.style.display='none';
+    if(wnote){ wnote.textContent=announce?'You are on the list. One message when the 21 days open.':'You are already on the 21 day waitlist. I will write when it opens.'; wnote.classList.add('ok'); }
+  }
+  if(joined()&&wnote&&wform){ wform.style.display='none'; wnote.textContent='You are on the list for the 21 day audio practice. One message when it opens.'; }
+  else if(saved()&&wmail){ wmail.value=saved(); }
+  if(wform){
+    wform.addEventListener('submit',function(ev){
+      ev.preventDefault();
+      var email=(wmail.value||'').trim().toLowerCase();
+      if(!valid(email)){
+        wnote.textContent='That address looks incomplete. Check it and try again.';
+        wnote.classList.remove('ok'); wmail.focus(); return;
+      }
+      wbtn.disabled=true; wbtn.textContent='Adding you...';
+      sendWait(email,true);
+    });
+  }
 })();
 </script>
 </body>
