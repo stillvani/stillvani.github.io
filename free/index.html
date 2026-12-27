@@ -159,6 +159,11 @@ main.free .quote{margin-top:18px}
 .tick{margin-top:14px;min-height:44px;padding:0 18px;border-radius:999px;border:1px solid rgba(255,255,255,.3);
  background:rgba(255,255,255,.1);color:#F7F3E7;font-family:'Inter',sans-serif;font-size:13.5px;font-weight:500;cursor:pointer}
 .tick[aria-pressed="true"]{background:rgba(247,201,163,.22);border-color:#F7C9A3}
+
+.daytick{margin-top:10px;min-height:40px;padding:0 16px;border-radius:999px;border:1px solid rgba(255,255,255,.3);
+ background:rgba(255,255,255,.1);color:#F7F3E7;font-family:'Inter',sans-serif;font-size:12.5px;font-weight:500;cursor:pointer}
+.daytick[aria-pressed="true"]{background:rgba(247,201,163,.22);border-color:#F7C9A3}
+.dayrow{margin-top:18px}
 </style>
 <script defer src="https://cloud.umami.is/script.js" data-website-id="82ae6023-ddd2-45d2-8783-9f3c8d535623"></script>
 </head>
@@ -231,8 +236,8 @@ main.free .quote{margin-top:18px}
 
   <section class="week" id="week">
     <p class="eyebrow">Prefer to read</p>
-    <h2>Seven days as text</h2>
-    <p class="wklede">The same week, written out. Pick a day, do the practice, tick it. It remembers where you are on this phone.</p>
+    <h2>The workbook week</h2>
+    <p class="wklede">The seven days from the workbook PDF, written out. Pick a day, do the practice, tick it. It remembers where you are on this phone.</p>
     <div class="days" id="days"></div>
     <div class="daycard">
       <div class="dayhead"><small id="dayNum">Day 1</small><b id="dayName">Arrive</b></div>
@@ -386,6 +391,15 @@ main.free .quote{margin-top:18px}
   var day1=document.getElementById('day1'), meta=document.getElementById('day1meta'),
       list=document.getElementById('daylist'), voices=document.getElementById('voices');
   function label(i){ return 'Day '+(i+1)+', '+D[i][0]+', '+LBL[voice]; }
+  function readDone(){
+    try { var v = JSON.parse(localStorage.getItem('stillvani-audio-done') || '[]'); return Array.isArray(v) ? v : []; } catch(e) { return []; }
+  }
+  function isDone(i){ return readDone().indexOf(i) >= 0; }
+  function toggleDone(i){
+    var d = readDone(), at = d.indexOf(i);
+    if (at >= 0) { d.splice(at, 1); } else { d.push(i); }
+    try { localStorage.setItem('stillvani-audio-done', JSON.stringify(d)); } catch(e) {}
+  }
   function buildList(){
     if(!list) return;
     list.innerHTML='';
@@ -398,7 +412,13 @@ main.free .quote{margin-top:18px}
       var a=document.createElement('audio');
       a.controls=true; a.preload='none'; a.setAttribute('controlslist','nodownload');
       a.src=src(i,voice); a.setAttribute('aria-label',label(i));
-      row.appendChild(head); row.appendChild(a); list.appendChild(row);
+      var tk=document.createElement('button');
+      tk.type='button'; tk.className='daytick';
+      tk.textContent = isDone(i) ? 'Done, well done' : 'Mark done';
+      tk.setAttribute('aria-pressed', isDone(i) ? 'true' : 'false');
+      tk.setAttribute('aria-label', 'Mark day '+(i+1)+' done');
+      tk.addEventListener('click', (function(k){ return function(){ toggleDone(k); buildList(); }; })(i));
+      row.appendChild(head); row.appendChild(a); row.appendChild(tk); list.appendChild(row);
     }
   }
   function apply(){
